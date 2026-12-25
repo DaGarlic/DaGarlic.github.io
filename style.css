@@ -23,6 +23,7 @@
 html { font-size: 15px; }
 
 body {
+  overflow-x: clip;
   background: var(--paper);
   color: var(--ink);
   font-family: Georgia, "Times New Roman", serif;
@@ -40,6 +41,8 @@ a { color: var(--pen); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* ── Header ── */
+
+
 .intro {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 280px;
@@ -64,7 +67,7 @@ nav { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 18px; }
 nav a { font-family: var(--hand); font-size: 1.1rem; }
 
 /* The photo, as a taped print */
-.portrait {
+.portrait, .print {
   position: relative;
   background: #f2ede2;
   padding: 10px;
@@ -72,7 +75,46 @@ nav a { font-family: var(--hand); font-size: 1.1rem; }
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
 }
 .portrait img { display: block; width: 100%; height: auto; }
-.portrait::before {
+
+/* A row of prints that runs to the edges of the window */
+.strip {
+  --edge: max(28px, calc(50vw - 352px));
+  display: flex;
+  align-items: flex-start;
+  gap: 34px;
+  margin: 0 calc(50% - 50vw);
+  padding: 22px var(--edge) 34px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--edge);
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+.strip::-webkit-scrollbar { display: none; }
+.print { flex: none; width: min-content; scroll-snap-align: start; transform: rotate(-2deg); }
+.print:nth-child(even) { transform: rotate(1.6deg); }
+.print img { display: block; height: 300px; width: auto; max-width: none; }
+.print figcaption {
+  font-family: var(--hand);
+  font-size: 1rem;
+  line-height: 1.3;
+  text-align: center;
+  color: #1c1b19;
+  padding-top: 8px;
+}
+.controls { display: flex; justify-content: flex-end; gap: 8px; }
+.controls[hidden] { display: none; }
+.controls button {
+  font: 1.5rem var(--hand);
+  color: var(--pen);
+  background: none;
+  border: 0;
+  padding: 2px 10px;
+  cursor: pointer;
+}
+.controls button:disabled { opacity: 0.3; cursor: default; }
+@media (prefers-reduced-motion: reduce) { .strip { scroll-behavior: auto; } }
+.portrait::before, .print::before {
   content: "";
   position: absolute;
   top: -13px;
@@ -189,6 +231,8 @@ footer {
 
 /* ── Mobile ── */
 @media (max-width: 620px) {
+  .strip { --edge: 20px; gap: 24px; }
+  .print img { height: 230px; }
   main { padding: 36px 20px 40px; }
   .intro { grid-template-columns: 1fr; gap: 36px; }
   h1 { font-size: 2.9rem; }
