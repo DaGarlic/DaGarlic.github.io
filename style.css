@@ -53,11 +53,28 @@ a:hover { text-decoration: underline; }
 /* ── Header ── */
 header { margin-bottom: 64px; }
 
+.intro {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+.intro nav { justify-content: center; gap: 12px; margin-bottom: 0; }
+
+.portrait { width: 100%; max-width: 320px; }
+.portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
 h1 {
   font-size: 2.25rem;
   font-weight: 700;
   letter-spacing: -0.03em;
-  margin-bottom: 6px;
+  margin-bottom: 12px;
 }
 
 .subtitle {
@@ -67,10 +84,10 @@ h1 {
 }
 
 .bio {
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   color: var(--secondary);
   max-width: 580px;
-  margin-bottom: 20px;
+  margin-bottom: 14px;
   line-height: 1.7;
 }
 
@@ -196,7 +213,20 @@ a.entry-org { color: var(--accent); }
 /* ── Projects ── */
 .project-list { display: flex; flex-direction: column; gap: 18px; }
 
-.project-item {}
+.project-item {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.thumb {
+  width: 180px;
+  height: 135px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
 
 .project-name {
   display: flex;
@@ -219,77 +249,6 @@ a.entry-org { color: var(--accent); }
   font-size: 0.8125rem;
   color: var(--dim);
   line-height: 1.6;
-}
-
-/* ── Project technical details ── */
-.proj-details {
-  margin-top: 8px;
-}
-
-.proj-details summary {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--accent);
-  cursor: pointer;
-  list-style: none;
-  user-select: none;
-}
-.proj-details summary::-webkit-details-marker { display: none; }
-
-.proj-details summary::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-right: 1.5px solid currentColor;
-  border-bottom: 1.5px solid currentColor;
-  transform: rotate(-45deg);
-  transition: transform 0.15s ease;
-  flex-shrink: 0;
-}
-.proj-details.is-open summary::before {
-  transform: rotate(45deg);
-}
-.proj-details:not(.js-anim)[open] summary::before {
-  transform: rotate(45deg);
-}
-
-.proj-details summary:hover { text-decoration: underline; }
-
-.proj-details-body {
-  margin-top: 10px;
-  padding: 12px 14px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--tag-bg);
-}
-
-.proj-details-body p {
-  font-size: 0.8125rem;
-  color: var(--secondary);
-  line-height: 1.65;
-}
-
-.proj-gallery {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  margin-top: 10px;
-}
-.proj-gallery img {
-  margin-top: 0;
-}
-
-.proj-details-body img {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  height: auto;
-  border-radius: 4px;
-  margin-top: 10px;
-  border: 1px solid var(--border);
 }
 
 /* ── Skills ── */
@@ -327,5 +286,6 @@ footer {
   main { padding: 36px 18px 40px; }
   .entry-header { flex-direction: column; gap: 0; }
   .entry-date { margin-top: 1px; }
-  .proj-gallery { grid-template-columns: 1fr; }
+  .project-item { grid-template-columns: 1fr; gap: 8px; }
+  .thumb { width: 100%; height: auto; aspect-ratio: 4 / 3; }
 }

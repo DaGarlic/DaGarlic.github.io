@@ -5,22 +5,36 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ariq Koh</title>
   <meta name="description" content="Ariq Koh — CS student at NTU Singapore." />
+  <link rel="canonical" href="https://dagarlic.github.io/" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dagarlic.github.io/" />
+  <meta property="og:title" content="Ariq Koh" />
+  <meta property="og:description" content="Ariq Koh — CS student at NTU Singapore." />
+  <meta property="og:image" content="https://dagarlic.github.io/assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="style.css" />
-  <script src="details-anim.js" defer></script>
 </head>
 <body>
 <main>
 
-  <header>
-    <h1>Ariq Koh</h1>
-    <p class="subtitle">Computer Science · NTU Singapore · Turing AI Scholars Programme</p>
+  <header class="intro">
+    <div>
+      <h1>Ariq Koh</h1>
 
-    <nav>
-      <a href="resume2.pdf" target="_blank">Resume</a>
-      <a href="mailto:ariq0001@e.ntu.edu.sg">Email</a>
-      <a href="https://www.linkedin.com/in/ariq-koh" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/DaGarlic" target="_blank" rel="noopener">GitHub</a>
-    </nav>
+      <nav>
+        <a href="resume2.pdf" target="_blank">Resume</a>
+        <a href="mailto:ariq0001@e.ntu.edu.sg">Email</a>
+        <a href="https://www.linkedin.com/in/ariq-koh" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/DaGarlic" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+    <figure class="portrait">
+      <img src="assets/photos/campanile.jpg" alt="Ariq standing in front of the Campanile at UC Berkeley" width="800" height="1200" />
+    </figure>
   </header>
 
   <section>
@@ -43,6 +57,7 @@
         <span class="entry-date">Aug–Dec 2026</span>
       </div>
       <p class="entry-role">Berkeley Engineering GLOBE — Exchange Programme</p>
+      <p class="entry-detail"><span class="coursework-label">Coursework</span> Intro to Computer Vision and Photography (CS180) · Natural Language Processing (EECS183) · Cryptography (CS171)</p>
     </div>
   </section>
 
@@ -115,72 +130,51 @@
     <div class="project-list">
 
       <div class="project-item">
-        <div class="project-name">
-          <span>OneStop</span>
-          <a href="https://apps.apple.com/sg/app/onestop/id6756521327" target="_blank" rel="noopener" class="app-link">App Store ↗</a>
+        <img class="thumb" src="assets/projects/thumb-onestop.jpg" alt="OneStop app screenshot" loading="lazy" />
+        <div>
+          <div class="project-name">
+            <span>OneStop</span>
+            <a href="https://apps.apple.com/sg/app/onestop/id6756521327" target="_blank" rel="noopener" class="app-link">App Store ↗</a>
+          </div>
+          <p class="project-desc">All-in-one campus assistant iOS app with on-device AI chat powered by Apple Foundation Models. Top 50 on the Singapore App Store Utilities chart, 700+ unique downloads.</p>
+          <div class="tags"><span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">Apple FM</span><span class="tag">Node.js</span></div>
         </div>
-        <p class="project-desc">All-in-one campus assistant iOS app with on-device AI chat powered by Apple Foundation Models. Top 50 on the Singapore App Store Utilities chart, 700+ unique downloads.</p>
-        <div class="tags"><span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">Apple FM</span><span class="tag">Node.js</span></div>
-        <details class="proj-details">
-          <summary>Technical details</summary>
-          <div class="proj-details-body">
-            <p>Native SwiftUI app. Chat runs on-device via Apple Foundation Models, so conversations don't round-trip to a server. Timetables are extracted directly from screenshots and fed into the same on-device model for chatbot-integrated queries and class reminders, with a Node.js/Express backend handling bus tracking data.</p>
-          </div>
-        </details>
       </div>
 
       <div class="project-item">
-        <div class="project-name"><a href="https://github.com/DaGarlic/ResNet" target="_blank" rel="noopener">ResNet ↗</a></div>
-        <p class="project-desc">Post-crisis resource allocation combining multimodal deep learning with DBSCAN spatial clustering.</p>
-        <div class="tags"><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">CLIP</span><span class="tag">React</span></div>
-        <details class="proj-details">
-          <summary>Technical details</summary>
-          <div class="proj-details-body">
-            <p>Incoming posts are clustered geographically with DBSCAN, then each is encoded by CLIP ViT-B/32 into image and text embeddings. Those feed a 4-layer MLP (1024→512→256→5) for resource type, a ViT severity classifier, and two informativeness classifiers that filter out irrelevant posts before scores are aggregated per cluster. Served over a Flask REST/SSE API to a React + Leaflet map frontend.</p>
-            <img src="assets/projects/resnet-architecture.png" alt="ResNet system architecture diagram" width="1400" height="585" loading="lazy" />
-          </div>
-        </details>
+        <img class="thumb" src="assets/projects/thumb-fill-the-holes.jpg" alt="Fill the Holes poster" loading="lazy" />
+        <div>
+          <div class="project-name"><a href="https://dagarlic.github.io/fill-the-holes-blog/" target="_blank" rel="noopener">Fill the Holes ↗</a></div>
+          <p class="project-desc">CS180 computer vision project. An iPhone finds a pothole, measures its area, depth and volume with LiDAR, then a cartoon mayor pours in the fill in AR.</p>
+          <div class="tags"><span class="tag">Computer Vision</span><span class="tag">YOLO11</span><span class="tag">LiDAR</span><span class="tag">AR</span></div>
+        </div>
       </div>
 
       <div class="project-item">
-        <div class="project-name"><a href="https://github.com/DaGarlic/LunarLander" target="_blank" rel="noopener">Lunar Lander QD ↗</a></div>
-        <p class="project-desc">Quality-Diversity optimization on LunarLander-v3 using pyribs.</p>
-        <div class="tags"><span class="tag">Python</span><span class="tag">pyribs</span><span class="tag">QD</span></div>
-        <details class="proj-details">
-          <summary>Technical details</summary>
-          <div class="proj-details-body">
-            <p>Uses pyribs' Centroidal Voronoi Tessellation archive: evolution-strategy emitters propose new landing policies, and each is placed in the archive by its impact velocity and position — its behavioral descriptor — rather than judged on reward alone, building a map of diverse high-performing strategies instead of a single optimum.</p>
-            <div class="proj-gallery">
-              <img src="assets/projects/lunarlander-demo1.gif" alt="Elite policy landing the lunar lander" width="600" height="400" loading="lazy" />
-              <img src="assets/projects/lunarlander-demo2.gif" alt="A second elite policy landing the lunar lander with a different behavior" width="600" height="400" loading="lazy" />
-              <img src="assets/projects/lunarlander-archive.png" alt="CVT archive of discovered elite policies" width="800" height="600" loading="lazy" />
-            </div>
-          </div>
-        </details>
+        <img class="thumb" src="assets/projects/thumb-siliconmonitor.jpg" alt="SiliconMonitor menu bar card" loading="lazy" />
+        <div>
+          <div class="project-name"><a href="https://github.com/DaGarlic/SiliconMonitor" target="_blank" rel="noopener">SiliconMonitor ↗</a></div>
+          <p class="project-desc">Menu bar monitor and toolbox for Apple Silicon MacBook Pros: CPU and GPU graphs, temperatures and manual fan control.</p>
+          <div class="tags"><span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">macOS</span></div>
+        </div>
       </div>
 
       <div class="project-item">
-        <div class="project-name"><a href="https://github.com/DaGarlic/TD_Learning_Minefield" target="_blank" rel="noopener">TD Learning Minefield ↗</a></div>
-        <p class="project-desc">Temporal difference learning agent navigating a minefield with value-based RL.</p>
-        <div class="tags"><span class="tag">Python</span><span class="tag">RL</span><span class="tag">TD Learning</span></div>
-        <details class="proj-details">
-          <summary>Technical details</summary>
-          <div class="proj-details-body">
-            <p>Tabular Q-learning agent trained by trial-and-error on a grid world with mines and a goal cell, split into three components: the environment and reward logic, the agent's movement interface, and the Q-learning training loop that extracts the optimal policy.</p>
-          </div>
-        </details>
+        <img class="thumb" src="assets/projects/thumb-resnet.jpg" alt="ResNet system diagram" loading="lazy" />
+        <div>
+          <div class="project-name"><a href="https://github.com/DaGarlic/ResNet" target="_blank" rel="noopener">ResNet ↗</a></div>
+          <p class="project-desc">Post-crisis resource allocation combining multimodal deep learning with DBSCAN spatial clustering.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">CLIP</span><span class="tag">React</span></div>
+        </div>
       </div>
 
       <div class="project-item">
-        <div class="project-name"><a href="https://github.com/DaGarlic/Knights-Tour" target="_blank" rel="noopener">Knight's Tour ↗</a></div>
-        <p class="project-desc">Backtracking with Warnsdorff's heuristic to solve the classic chess puzzle.</p>
-        <div class="tags"><span class="tag">Python</span><span class="tag">Algorithms</span></div>
-        <details class="proj-details">
-          <summary>Technical details</summary>
-          <div class="proj-details-body">
-            <p>Started as plain stack-based backtracking, which became impractical past a 7×7 board (10M+ iterations for one solution). Adding Warnsdorff's Rule — always moving to the unvisited square with the fewest onward moves — cut that dramatically, enabling exhaustive search across all variants (open/closed tours, every starting coordinate) with results streamed to disk to avoid memory blowup.</p>
-          </div>
-        </details>
+        <img class="thumb" src="assets/projects/lunarlander-demo1.gif" alt="Lunar lander policy landing" loading="lazy" />
+        <div>
+          <div class="project-name"><a href="https://github.com/DaGarlic/LunarLander" target="_blank" rel="noopener">Lunar Lander QD ↗</a></div>
+          <p class="project-desc">Quality-Diversity optimization on LunarLander-v3 using pyribs.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">pyribs</span><span class="tag">QD</span></div>
+        </div>
       </div>
 
     </div>
